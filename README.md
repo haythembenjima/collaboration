@@ -25,11 +25,11 @@ Ces liens ne fonctionnent pour les enseignants que si le dépôt est **public**.
 
 ## Signature Android (facultatif, conseillé)
 
-Sans clé de signature, l'APK est une version « debug » : elle s'installe, mais une nouvelle version demandera de désinstaller l'ancienne. Pour l'éviter, ajoutez dans **Settings → Secrets and variables → Actions** les mêmes secrets que pour Teacher database :
+Sans clé de signature, l'APK est une version « debug » : elle s'installe, mais une nouvelle version demandera de désinstaller l'ancienne. Pour l'éviter, ajoutez dans **Settings → Secrets and variables → Actions** ces deux secrets (la clé est propre à cette application, elle est distincte de celle de Teacher database) :
 
 - `ANDROID_KEYSTORE_BASE64` : le fichier de clé (keystore) encodé en base64 ;
 - `ANDROID_KEYSTORE_PASSWORD` : son mot de passe ;
-- `ANDROID_KEY_ALIAS` : l'alias de la clé (facultatif, `rapport` par défaut).
+- `ANDROID_KEY_ALIAS` : l'alias de la clé (facultatif, `collaboration` par défaut).
 
 ## À l'installation
 

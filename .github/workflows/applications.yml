@@ -87,7 +87,7 @@ jobs:
           grep -E "versionCode|versionName" android/app/build.gradle
 
       # APK signé avec votre clé si les secrets ANDROID_KEYSTORE_BASE64 et
-      # ANDROID_KEYSTORE_PASSWORD existent (même clé que Teacher database possible).
+      # ANDROID_KEYSTORE_PASSWORD existent (clé propre à l'Espace de collaboration).
       # Sinon : APK « debug », installable, mais une nouvelle version demandera
       # de désinstaller l'ancienne.
       - name: Clé de signature présente ?
@@ -101,7 +101,7 @@ jobs:
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || 'rapport' }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || 'collaboration' }}
         run: |
           cd android && chmod +x gradlew && ./gradlew assembleRelease --no-daemon && cd ..
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > ks.jks
