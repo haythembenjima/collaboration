@@ -13,10 +13,13 @@ if (u.hostname === 'app.netlify.com') erreur("site.json : c'est l'adresse du tab
 console.log('Adresse du site : ' + u.origin);
 if (process.argv.includes('--verifier')) process.exit(0);
 
+const version = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 const config = {
   appId: 'tn.inspection.collaboration',
   appName: site.nom || 'Espace de collaboration',
   webDir: 'www',
+  // La plateforme lit cette mention pour proposer une nouvelle version de l'application.
+  appendUserAgent: 'EspaceCollaboration/' + version + ' android',
   server: { url: u.origin + u.pathname, androidScheme: 'https', cleartext: false, errorPath: 'hors-ligne.html' },
   android: { allowMixedContent: false }
 };

@@ -16,6 +16,8 @@ function ouvrir() {
     backgroundColor: '#dff1f7',
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true }
   });
+  // La plateforme lit cette mention pour proposer une nouvelle version de l'application.
+  fenetre.webContents.setUserAgent(fenetre.webContents.getUserAgent() + ' EspaceCollaboration/' + app.getVersion() + ' windows');
   fenetre.loadURL(ADRESSE);
 
   // Pas de connexion : page locale avec un bouton « Réessayer ».

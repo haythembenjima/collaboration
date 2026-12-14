@@ -23,6 +23,10 @@ Ces liens ne fonctionnent pour les enseignants que si le dépôt est **public**.
 3. Indiquez un numéro de version plus grand que le précédent (`1.0.0`, puis `1.0.1`…), puis lancez.
 4. Comptez une dizaine de minutes. Les deux fichiers apparaissent dans **Releases**.
 
+## Prévenir les enseignants d'une nouvelle version
+
+Chaque application ajoute `EspaceCollaboration/<version> windows` ou `android` à l'identifiant de son navigateur. La plateforme compare ce numéro avec la dernière version publiée ici et, s'il est plus ancien, affiche un bandeau « Nouvelle version de l'application » avec un bouton Télécharger. Il suffit donc de publier une nouvelle version : les enseignants sont prévenus à leur prochaine ouverture (vérification toutes les 6 heures au plus).
+
 ## Signature Android (facultatif, conseillé)
 
 Sans clé de signature, l'APK est une version « debug » : elle s'installe, mais une nouvelle version demandera de désinstaller l'ancienne. Pour l'éviter, ajoutez dans **Settings → Secrets and variables → Actions** ces deux secrets (la clé est propre à cette application, elle est distincte de celle de Teacher database) :

@@ -70,8 +70,10 @@ jobs:
           sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
       - name: Installer les dépendances
         run: npm install
-      - name: Préparer la configuration (adresse du site)
-        run: node scripts/preparer.mjs
+      - name: Préparer la configuration (adresse du site, version)
+        run: |
+          npm pkg set version=${{ github.event.inputs.version }}
+          node scripts/preparer.mjs
       - name: Créer le projet Android (Capacitor)
         run: |
           npx cap add android
