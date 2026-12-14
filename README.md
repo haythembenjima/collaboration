@@ -1,0 +1,48 @@
+# Espace de collaboration : applications Windows et Android
+
+Ce dépôt fabrique les deux applications installables de l'Espace de collaboration :
+
+- **Windows** : un installateur `Espace-Collaboration-Setup.exe` (Electron) ;
+- **Android** : un fichier `Espace-Collaboration.apk` (Capacitor).
+
+Les deux applications ouvrent le site en ligne (Netlify) dans leur propre fenêtre, sans barre d'adresse. Le code de la plateforme n'est pas ici : il reste sur Netlify. Une mise à jour déposée sur Netlify arrive donc dans les applications **sans les réinstaller**. Il ne faut reconstruire les applications que si l'adresse du site, le nom ou l'icône changent.
+
+## Télécharger
+
+Après une construction, les fichiers sont dans la page **Releases** du dépôt. Liens toujours à jour vers la dernière version :
+
+- Windows : `https://github.com/haythembenjima/collaboration/releases/latest/download/Espace-Collaboration-Setup.exe`
+- Android : `https://github.com/haythembenjima/collaboration/releases/latest/download/Espace-Collaboration.apk`
+
+Ces liens ne fonctionnent pour les enseignants que si le dépôt est **public**. Dans un dépôt privé, seule une personne connectée à GitHub avec accès au dépôt peut télécharger.
+
+## Construire une nouvelle version
+
+1. Vérifiez l'adresse du site dans `site.json` (l'adresse du site, du type `https://nom.netlify.app`, pas celle du tableau de bord Netlify).
+2. Onglet **Actions** → **Construire les applications** → **Run workflow**.
+3. Indiquez un numéro de version plus grand que le précédent (`1.0.0`, puis `1.0.1`…), puis lancez.
+4. Comptez une dizaine de minutes. Les deux fichiers apparaissent dans **Releases**.
+
+## Signature Android (facultatif, conseillé)
+
+Sans clé de signature, l'APK est une version « debug » : elle s'installe, mais une nouvelle version demandera de désinstaller l'ancienne. Pour l'éviter, ajoutez dans **Settings → Secrets and variables → Actions** les mêmes secrets que pour Teacher database :
+
+- `ANDROID_KEYSTORE_BASE64` : le fichier de clé (keystore) encodé en base64 ;
+- `ANDROID_KEYSTORE_PASSWORD` : son mot de passe ;
+- `ANDROID_KEY_ALIAS` : l'alias de la clé (facultatif, `rapport` par défaut).
+
+## À l'installation
+
+- **Windows** affiche « Windows a protégé votre ordinateur » : l'installateur n'est pas signé (un certificat est payant). Cliquez sur « Informations complémentaires », puis « Exécuter quand même ».
+- **Android** demande d'autoriser l'installation depuis cette source (navigateur, WhatsApp, gestionnaire de fichiers…).
+
+## Contenu
+
+| Fichier | Rôle |
+|---|---|
+| `site.json` | adresse du site et nom de l'application |
+| `electron/` | application Windows (fenêtre, menu, page « pas de connexion ») |
+| `www/index.html` | page « pas de connexion » de l'application Android |
+| `scripts/preparer.mjs` | vérifie l'adresse et prépare la configuration Android |
+| `resources/` | icône et écran de démarrage Android |
+| `.github/workflows/applications.yml` | construction automatique et publication |

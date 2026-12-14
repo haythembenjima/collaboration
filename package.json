@@ -1,0 +1,40 @@
+{
+  "name": "espace-collaboration",
+  "productName": "Espace de collaboration",
+  "version": "1.0.0",
+  "description": "Applications Windows et Android de l'Espace de collaboration (inspecteur et enseignants).",
+  "author": "haythembenjima",
+  "license": "MIT",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "verifier": "node scripts/preparer.mjs --verifier",
+    "preparer": "node scripts/preparer.mjs",
+    "dist": "electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "electron": "^31.7.6",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "tn.inspection.collaboration",
+    "productName": "Espace de collaboration",
+    "files": ["electron/**/*", "site.json"],
+    "directories": {"output": "dist"},
+    "win": {"target": ["nsis"], "icon": "electron/icon.png"},
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Espace de collaboration",
+      "artifactName": "Espace-Collaboration-Setup.${ext}"
+    }
+  }
+}
