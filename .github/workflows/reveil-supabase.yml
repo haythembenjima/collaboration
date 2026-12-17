@@ -28,6 +28,12 @@ jobs:
           case "$SUPABASE_ANON_KEY" in
             sb_secret_*) echo "::error::C'est une clé secrète. Utilisez la clé anon / publishable."; exit 1 ;;
           esac
+          # Ancienne clé (jeton eyJ...) : on lit son rôle et on refuse service_role.
+          PARTIE=$(echo "$SUPABASE_ANON_KEY" | cut -d. -f2 | tr '_-' '/+')
+          while [ $(( ${#PARTIE} % 4 )) -ne 0 ]; do PARTIE="$PARTIE="; done
+          if echo "$PARTIE" | base64 -d 2>/dev/null | grep -q '"service_role"'; then
+            echo "::error::C'est la clé service_role. Utilisez la clé anon / publishable."; exit 1
+          fi
           URL="${SUPABASE_URL%/}/rest/v1/circonscriptions?select=id&limit=1"
           for essai in 1 2 3; do
             CODE=$(curl -s -o reponse.txt -w '%{http_code}' --max-time 60 "$URL" \
