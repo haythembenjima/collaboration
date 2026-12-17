@@ -1,0 +1,49 @@
+name: Garder Supabase éveillé
+
+# Sur l'offre gratuite, Supabase met en pause un projet resté 7 jours sans activité.
+# Cette tâche interroge la base tous les deux jours avec la clé publique (anon) :
+# une simple lecture, qui ne modifie rien et ne voit aucune donnée (règles d'accès).
+# Secrets à créer : SUPABASE_URL et SUPABASE_ANON_KEY (jamais la clé service_role).
+on:
+  schedule:
+    - cron: '17 5 */2 * *'   # tous les deux jours vers 5 h 17 (UTC), à quelques heures près
+  workflow_dispatch:          # bouton « Run workflow » pour un essai immédiat
+
+permissions:
+  actions: write   # pour se réactiver (voir la dernière étape)
+
+jobs:
+  reveil:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Interroger la base Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::Secrets SUPABASE_URL et SUPABASE_ANON_KEY manquants (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          case "$SUPABASE_ANON_KEY" in
+            sb_secret_*) echo "::error::C'est une clé secrète. Utilisez la clé anon / publishable."; exit 1 ;;
+          esac
+          URL="${SUPABASE_URL%/}/rest/v1/circonscriptions?select=id&limit=1"
+          for essai in 1 2 3; do
+            CODE=$(curl -s -o reponse.txt -w '%{http_code}' --max-time 60 "$URL" \
+              -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $SUPABASE_ANON_KEY")
+            echo "Essai $essai : réponse HTTP $CODE"
+            if [ "$CODE" = "200" ]; then echo "Base Supabase jointe : le projet reste actif."; exit 0; fi
+            sleep 30
+          done
+          echo "::error::La base n'a pas répondu (HTTP $CODE). Le projet est peut-être déjà en pause : relancez-le depuis le tableau de bord Supabase."
+          head -c 300 reponse.txt; echo
+          exit 1
+
+      # GitHub désactive les tâches planifiées d'un dépôt public sans activité depuis 60 jours.
+      # Réactiver la tâche à chaque passage repousse ce délai, sans faux commit.
+      - name: Rester actif côté GitHub
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/reveil-supabase.yml/enable" || true

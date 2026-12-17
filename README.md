@@ -40,6 +40,17 @@ Sans clé de signature, l'APK est une version « debug » : elle s'installe, mai
 - **Windows** affiche « Windows a protégé votre ordinateur » : l'installateur n'est pas signé (un certificat est payant). Cliquez sur « Informations complémentaires », puis « Exécuter quand même ».
 - **Android** demande d'autoriser l'installation depuis cette source (navigateur, WhatsApp, gestionnaire de fichiers…).
 
+## Garder Supabase éveillé
+
+Sur l'offre gratuite, Supabase met le projet en pause après 7 jours sans activité. La tâche **Garder Supabase éveillé** (`.github/workflows/reveil-supabase.yml`) lit la base tous les deux jours avec la clé publique (anon), ce qui compte comme activité. Elle ne modifie rien et, avec les règles d'accès, ne voit aucune donnée.
+
+Secrets à créer dans **Settings → Secrets and variables → Actions** :
+
+- `SUPABASE_URL` : l'adresse du projet, `https://xxxx.supabase.co` (la même que dans `config.js`) ;
+- `SUPABASE_ANON_KEY` : la clé anon / publishable (la même que dans `config.js`). Jamais la clé `service_role` ou `sb_secret_…`.
+
+Essai immédiat : **Actions → Garder Supabase éveillé → Run workflow**. Une coche verte et la ligne « réponse HTTP 200 » dans le détail confirment que tout marche.
+
 ## Contenu
 
 | Fichier | Rôle |
@@ -50,3 +61,4 @@ Sans clé de signature, l'APK est une version « debug » : elle s'installe, mai
 | `scripts/preparer.mjs` | vérifie l'adresse et prépare la configuration Android |
 | `resources/` | icône et écran de démarrage Android |
 | `.github/workflows/applications.yml` | construction automatique et publication |
+| `.github/workflows/reveil-supabase.yml` | lecture de la base tous les deux jours (évite la mise en pause Supabase) |
