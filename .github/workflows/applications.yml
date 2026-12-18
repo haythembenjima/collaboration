@@ -78,6 +78,8 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+      - name: Autorisations Android (micro pour la dictée dans Rapports)
+        run: node scripts/permissions-android.mjs
       - name: Icône et écran de démarrage
         run: npx @capacitor/assets generate --android --iconBackgroundColor '#06222e' --splashBackgroundColor '#dff1f7'
       - name: Numéro de version

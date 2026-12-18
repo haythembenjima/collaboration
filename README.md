@@ -59,6 +59,7 @@ Essai immédiat : **Actions → Garder Supabase éveillé → Run workflow**. Un
 | `electron/` | application Windows (fenêtre, menu, page « pas de connexion ») |
 | `www/index.html` | page « pas de connexion » de l'application Android |
 | `scripts/preparer.mjs` | vérifie l'adresse et prépare la configuration Android |
+| `scripts/permissions-android.mjs` | autorisations Android : micro (dictée des notes dans Rapports) et enregistrement des fichiers (Excel, sauvegarde, rapports) avec le module Capacitor Filesystem |
 | `resources/` | icône et écran de démarrage Android |
 | `.github/workflows/applications.yml` | construction automatique et publication |
 | `.github/workflows/reveil-supabase.yml` | lecture de la base tous les deux jours (évite la mise en pause Supabase) |
